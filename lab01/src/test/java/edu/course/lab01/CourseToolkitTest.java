@@ -20,4 +20,11 @@ class CourseToolkitTest {
 
         assertFalse(result);
     }
+
+    @Test
+    void returnsTrueForNegativeNumber() {
+        boolean result = CourseToolkit.isEven(-8);
+
+        assertTrue(result);
+    }
 }
