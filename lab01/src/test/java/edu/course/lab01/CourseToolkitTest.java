@@ -2,8 +2,7 @@ package edu.course.lab01;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class CourseToolkitTest {
 
@@ -65,4 +64,48 @@ class CourseToolkitTest {
 
         assertFalse(result);
     }
+
+    // Тесты для isPalindrome
+    @Test
+    void returnsTrueForPalindrome() {
+        boolean result = CourseToolkit.isPalindrome("lol");
+
+        assertTrue(result);
+    }
+
+    @Test
+    void returnsFalseForNotPalindrome() {
+        boolean result = CourseToolkit.isPalindrome("Java");
+
+        assertFalse(result);
+    }
+
+    @Test
+    void returnsTrueForOneSymbol() {
+        boolean result = CourseToolkit.isPalindrome("O");
+
+        assertTrue(result);
+    }
+
+    @Test
+    void palindromeThrowsForNull() {
+        assertThrows(IllegalArgumentException.class, () -> CourseToolkit.isPalindrome(null));
+    }
+
+    // Тесты для average
+    @Test
+    void returnsAverage() {
+        assertEquals(3.0, CourseToolkit.average(new int[]{1, 2, 3, 4, 5}));
+    }
+
+    @Test
+    void returnsAverageForNegativeNums() {
+        assertEquals(-4.0, CourseToolkit.average(new int[]{-2, -4, -6}));
+    }
+
+    @Test
+    void averageThrowsForNull() {
+        assertThrows(IllegalArgumentException.class, () -> CourseToolkit.average(null));
+    }
+
 }
