@@ -29,6 +29,7 @@ public class CourseCLI {
                 }
 
                 System.out.println(CourseToolkit.average(values));
+                break;
 
             default:
                 System.out.println("[ERROR]: Invalid command");
