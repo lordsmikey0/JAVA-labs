@@ -1,8 +1,8 @@
-package edu.course.lab02;
+package edu.course.lab02;;
 
 public class DataSample {
     /**
-     * Класс образцов данных
+     * Класс образцов данных.
      */
     public enum SampleStatus {
         NEW,
