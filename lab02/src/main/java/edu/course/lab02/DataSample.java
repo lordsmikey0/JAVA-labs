@@ -10,10 +10,10 @@ public class DataSample {
         REJECTED
     }
 
-    private String id;
-    private String label;
+    private final String id;
+    private final String label;
     private SampleStatus status;
-    private double[] features;
+    private final double[] features;
 
 
     // Инициализация
