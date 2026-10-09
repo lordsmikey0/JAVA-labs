@@ -52,4 +52,9 @@ public class PreparingPartTests {
 
         assertThrows(IllegalArgumentException.class, () -> policy.apply(-90.0));
     }
+
+    @Test
+    public void priceCalculatorDismissesNullPolicy() {
+        assertThrows(IllegalArgumentException.class, () -> new PriceCalculator(null));
+    }
 }
