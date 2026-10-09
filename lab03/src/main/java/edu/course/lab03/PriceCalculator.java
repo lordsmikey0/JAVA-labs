@@ -4,6 +4,9 @@ public class PriceCalculator {
     private final DiscountPolicy policy;
 
     public PriceCalculator(DiscountPolicy policy) {
+        if (policy == null) {
+            throw new IllegalArgumentException("[ERROR] policy must not be null");
+        }
         this.policy = policy;
     }
 

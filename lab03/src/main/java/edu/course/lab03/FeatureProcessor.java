@@ -4,6 +4,9 @@ public class FeatureProcessor {
     private final NormalizationStrategy strategy;
 
     public FeatureProcessor(NormalizationStrategy strategy) {
+        if (strategy == null) {
+            throw new IllegalArgumentException("[ERROR] strategy must not be null");
+        }
         this.strategy = strategy;
     }
 
