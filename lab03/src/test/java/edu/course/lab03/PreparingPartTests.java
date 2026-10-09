@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PreparingPartTests {
-    // Основные тесты
     @Test
     public void noDiscountReturnsOriginalPrice() {
         NoDiscount policy = new NoDiscount();
