@@ -29,31 +29,31 @@ public class PreparingPartTests {
     }
 
     @Test
-    public void percentDiscountDismissesNegativePercent() {
+    public void percentDiscountRejectsNegativePercent() {
         assertThrows(IllegalArgumentException.class, () -> new PercentDiscount(-10.0));
     }
 
     @Test
-    public void percentDiscountDismissesPercentBiggerThan100() {
+    public void percentDiscountRejectsPercentBiggerThan100() {
         assertThrows(IllegalArgumentException.class, () -> new PercentDiscount(110.0));
     }
 
     @Test
-    public void noDiscountPolicyDismissesNegativePrice() {
+    public void noDiscountPolicyRejectsNegativePrice() {
         NoDiscount policy = new NoDiscount();
 
         assertThrows(IllegalArgumentException.class, () -> policy.apply(-25.0));
     }
 
     @Test
-    public void percentDiscountDismissesNegativePrice() {
+    public void percentDiscountRejectsNegativePrice() {
         PercentDiscount policy = new PercentDiscount(25.0);
 
         assertThrows(IllegalArgumentException.class, () -> policy.apply(-90.0));
     }
 
     @Test
-    public void priceCalculatorDismissesNullPolicy() {
+    public void priceCalculatorRejectsNullPolicy() {
         assertThrows(IllegalArgumentException.class, () -> new PriceCalculator(null));
     }
 }
