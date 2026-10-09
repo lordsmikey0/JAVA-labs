@@ -1,3 +1,5 @@
+package edu.course.lab03;
+
 public class PercentDiscount implements DiscountPolicy {
     public final double percent;
 
