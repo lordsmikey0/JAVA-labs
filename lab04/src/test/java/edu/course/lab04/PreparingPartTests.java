@@ -11,7 +11,7 @@ public class PreparingPartTests {
     @Test
     public void shouldFindValueByAnotherBookWithSameIsbn() {
         Book book1 = new Book("123", "book_1");
-        Book book2 = new Book("456", "book_2");
+        Book book2 = new Book("123", "book_2");
 
         Map<Book, String> library = new HashMap<>();
         library.put(book1 ,"manual");
