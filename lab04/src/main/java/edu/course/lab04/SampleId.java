@@ -35,4 +35,12 @@ public class SampleId {
     public int hashCode() {
         return Objects.hash(datasetName, observationNumber);
     }
+
+    public String getDatasetName() {
+        return datasetName;
+    }
+
+    public int getObservationNumber() {
+        return observationNumber;
+    }
 }
