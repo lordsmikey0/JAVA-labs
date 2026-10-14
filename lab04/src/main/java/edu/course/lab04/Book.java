@@ -12,8 +12,8 @@ public final class Book {
             throw new IllegalArgumentException("[ERROR] title must not be null or empty");
         }
 
-        this.isbn = isbn;
-        this.title = title;
+        this.isbn = isbn.strip();
+        this.title = title.strip();
     }
 
     public String getIsbn() {
