@@ -1,6 +1,6 @@
 package edu.course.lab04;
 
-public final class Book{
+public final class Book {
     private final String isbn;
     private final String title;
 
@@ -17,4 +17,21 @@ public final class Book{
         return title;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Book)) {
+            return false;
+        }
+
+        Book other = (Book) obj;
+        return this.isbn.equals(other.isbn);
+    }
+
+    @Override
+    public int hashCode() {
+        return isbn.hashCode();
+    }
 }
