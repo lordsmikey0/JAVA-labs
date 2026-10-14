@@ -18,4 +18,12 @@ public class PreparingPartTests {
 
         assertEquals("manual", library.get(book2));
     }
+
+    @Test
+    public void booksWithDifferentIsbnAreNotEqual() {
+        Book book1 = new Book("123", "book_3");
+        Book book2 = new Book("456", "book_4");
+
+        assertFalse(book1.equals(book2));
+    }
 }
