@@ -26,4 +26,24 @@ public class PreparingPartTests {
 
         assertFalse(book1.equals(book2));
     }
+
+    @Test
+    public void throwsExceptionWhenIsbnIsNull() {
+        assertThrows(IllegalArgumentException.class, () -> new Book(null, "book"));
+    }
+
+    @Test
+    public void throwsExceptionWhenIsbnIsEmpty() {
+        assertThrows(IllegalArgumentException.class, () -> new Book("", "book"));
+    }
+
+    @Test
+    public void throwsExceptionWhenTitleIsNull() {
+        assertThrows(IllegalArgumentException.class, () -> new Book("1234", null));
+    }
+
+    @Test
+    public void throwsExceptionWhenTitleIsEmpty() {
+        assertThrows(IllegalArgumentException.class, () -> new Book("1234", ""));
+    }
 }
