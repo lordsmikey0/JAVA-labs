@@ -5,10 +5,10 @@ public final class Book {
     private final String title;
 
     public Book(String isbn, String title) {
-        if (isbn == null || isbn.isEmpty()) {
+        if (isbn == null || isbn.isBlank()) {
             throw new IllegalArgumentException("[ERROR] ISBN must not be null or empty");
         }
-        if (title == null || title.isEmpty()) {
+        if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("[ERROR] title must not be null or empty");
         }
 
