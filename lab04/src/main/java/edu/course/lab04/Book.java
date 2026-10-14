@@ -5,6 +5,13 @@ public final class Book {
     private final String title;
 
     public Book(String isbn, String title) {
+        if (isbn == null || isbn.isEmpty()) {
+            throw new IllegalArgumentException("[ERROR] ISBN must not be null or empty");
+        }
+        if (title == null || title.isEmpty()) {
+            throw new IllegalArgumentException("[ERROR] title must not be null or empty");
+        }
+
         this.isbn = isbn;
         this.title = title;
     }
