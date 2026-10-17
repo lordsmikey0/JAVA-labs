@@ -6,6 +6,119 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class MainPartTests {
     @Test
+    void sampleRegistryShouldFindValueUsingEqualKey() {
+        SampleRegistry registry = new SampleRegistry();
+
+        SampleId firstKey = new SampleId("temperature", 1);
+        SampleId secondKey = new SampleId("temperature", 1);
+
+        DataSample sample = new DataSample(
+                "sample-1", "Temperature",
+                DataSample.SampleStatus.NEW,
+                new double[]{10.0, 20.0}
+        );
+
+        registry.put(firstKey, sample);
+
+        assertNotSame(firstKey, secondKey);
+        assertEquals(sample, registry.get(secondKey));
+    }
+
+    @Test
+    void sampleRegistryShouldReplaceValueForEqualKeyWithoutIncreasingSize() {
+        SampleRegistry registry = new SampleRegistry();
+
+        SampleId firstKey = new SampleId("temperature", 1);
+        SampleId secondKey = new SampleId("temperature", 1);
+
+        DataSample firstSample = new DataSample(
+                "sample-1", "First",
+                DataSample.SampleStatus.NEW,
+                new double[]{10.0}
+        );
+
+        DataSample secondSample = new DataSample(
+                "sample-2", "Second",
+                DataSample.SampleStatus.NEW,
+                new double[]{20.0}
+        );
+
+        registry.put(firstKey, firstSample);
+        registry.put(secondKey, secondSample);
+
+        assertEquals(1, registry.size());
+        assertSame(secondSample, registry.get(firstKey));
+    }
+
+    @Test
+    void sampleRegistryShouldKeepDifferentKeysWithSameHashCode() {
+        SampleRegistry registry = new SampleRegistry();
+
+        SampleId firstKey = new SampleId("Aa", 1);
+        SampleId secondKey = new SampleId("BB", 1);
+
+        DataSample firstSample = new DataSample(
+                "sample-1", "First",
+                DataSample.SampleStatus.NEW,
+                new double[]{10.0}
+        );
+
+        DataSample secondSample = new DataSample(
+                "sample-2", "Second",
+                DataSample.SampleStatus.NEW,
+                new double[]{20.0}
+        );
+
+        assertNotEquals(firstKey, secondKey);
+        assertEquals(firstKey.hashCode(), secondKey.hashCode());
+
+        registry.put(firstKey, firstSample);
+        registry.put(secondKey, secondSample);
+
+        assertEquals(2, registry.size());
+        assertSame(firstSample, registry.get(firstKey));
+        assertSame(secondSample, registry.get(secondKey));
+    }
+
+    @Test
+    void sampleRegistryShouldReturnFalseWhenComparedWithNullOrDifferentType() {
+        SampleId id = new SampleId("temperature", 1);
+
+        assertFalse(id.equals(null));
+        assertFalse(id.equals("temperature"));
+    }
+
+    @Test
+    void sampleRegistryShouldSupportBasicRegistryOperations() {
+        SampleRegistry registry = new SampleRegistry();
+
+        SampleId id = new SampleId("temperature", 1);
+
+        DataSample sample = new DataSample(
+                "sample-1", "Temperature",
+                DataSample.SampleStatus.NEW,
+                new double[]{10.0}
+        );
+
+        assertEquals(0, registry.size());
+        assertFalse(registry.contains(id));
+        assertNull(registry.get(id));
+
+        registry.put(id, sample);
+
+        assertEquals(1, registry.size());
+        assertTrue(registry.contains(id));
+        assertSame(sample, registry.get(id));
+
+        registry.remove(id);
+
+        assertEquals(0, registry.size());
+        assertFalse(registry.contains(id));
+        assertNull(registry.get(id));
+    }
+
+
+    @Test
     void sampleRegistryShouldRejectNullIdWhenPutting() {
         SampleRegistry registry = new SampleRegistry();
         DataSample sample = new DataSample(
