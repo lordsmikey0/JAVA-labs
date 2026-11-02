@@ -19,6 +19,23 @@ public final class Sample {
                   String source,
                   int featureCount,
                   Status status) {
+
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] id must not be empty or null.");
+        }
+        if (label == null || label.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] label must not be empty or null.");
+        }
+        if (source == null || source.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] source must not be empty or null.");
+        }
+        if (featureCount < 0) {
+            throw new IllegalArgumentException("[ERROR] featureCount must be a positive number.");
+        }
+        if (status == null) {
+            throw new IllegalArgumentException("[ERROR] status must not be null.");
+        }
+
         this.id = id;
         this.label = label;
         this.featureCount = featureCount;
