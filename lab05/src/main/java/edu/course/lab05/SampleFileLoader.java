@@ -6,7 +6,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.zip.DataFormatException;
 
 public final class SampleFileLoader {
     private static final String HEADER = "id;label;source;featureCount;status";
