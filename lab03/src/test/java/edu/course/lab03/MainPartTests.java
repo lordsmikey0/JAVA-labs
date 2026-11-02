@@ -89,7 +89,6 @@ public class MainPartTests {
     @Test
     public void featureProcessorProcessesValuesUsingMinMaxNormalization() {
         FeatureProcessor processor = new FeatureProcessor(new MinMaxNormalization());
-
         assertArrayEquals(new double[] {0, 0.5, 1}, processor.process(new double[] {10, 20, 30}), 0.0001);
     }
 
