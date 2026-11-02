@@ -29,7 +29,7 @@ public final class Sample {
         if (source == null || source.isBlank()) {
             throw new IllegalArgumentException("[ERROR] source must not be empty or null.");
         }
-        if (featureCount < 0) {
+        if (featureCount <= 0) {
             throw new IllegalArgumentException("[ERROR] featureCount must be a positive number.");
         }
         if (status == null) {
