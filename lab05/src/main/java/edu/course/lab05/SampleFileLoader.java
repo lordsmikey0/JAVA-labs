@@ -94,7 +94,7 @@ public final class SampleFileLoader {
                 ));
                 continue;
             }
-            if (featureCount < 0) {
+            if (featureCount <= 0) {
                 errors.add(new ValidationError (
                         i + 1,
                         "featureCount",
