@@ -22,7 +22,7 @@ public class Observation {
             throw new IllegalArgumentException("[ERROR] source must not be null or empty");
         }
         if (featureCount < 0) {
-            throw new IllegalArgumentException("[ERROR] featureCount must be a positive number");
+            throw new IllegalArgumentException("[ERROR] featureCount must not be negative");
         }
 
         this.id = id;
