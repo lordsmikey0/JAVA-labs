@@ -3,8 +3,6 @@ package edu.course.lab05;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -41,7 +39,7 @@ public class FileReadingTest {
 
         Files.write(
                 file,
-                List.of("10", "2", "1", "83", "bad"),
+                List.of("10", "bad", "20"),
                 StandardCharsets.UTF_8
         );
 
