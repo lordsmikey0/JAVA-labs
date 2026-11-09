@@ -21,7 +21,7 @@ public class ObservationAnalytics {
     public static Set<String> getUniqueSources (
             List<Observation> observations
     ) {
-        Set<String> sources = new HashSet<>();
+        Set<String> sources = new LinkedHashSet<>();
 
         for (Observation observation: observations) {
             sources.add(observation.getSource());
