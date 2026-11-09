@@ -3,7 +3,7 @@ package edu.course.lab06;
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
 
-public class Stack<T> {
+public final class Stack<T> {
     private final ArrayList<T> list;
 
     public Stack() {
