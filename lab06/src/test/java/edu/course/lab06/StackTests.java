@@ -103,7 +103,7 @@ public class StackTests {
     }
 
     @Test
-    void throwsExceptionForPoppingFromAnEmptyArrayList() {
+    void throwsExceptionWhenPeekingEmptyStack() {
         Stack<String> stack = new Stack<>();
 
         assertThrows(NoSuchElementException.class, () -> stack.pop());
