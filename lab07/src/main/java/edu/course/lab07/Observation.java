@@ -30,8 +30,8 @@ public class Observation {
             throw new IllegalArgumentException("[ERROR] status can't be null.");
         }
 
-        this.source = source;
-        this.label = label;
+        this.source = source.trim();
+        this.label = label.trim();
         this.featureCount = featureCount;
         this.status = status;
     }
