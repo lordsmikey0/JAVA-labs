@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.concurrent.*;
 
 public class PreparingPart {
-    public static List<Integer> executeCallable() throws InterruptedException, ExecutionException {
+    public List<Integer> executeCallable() throws InterruptedException, ExecutionException {
         Callable<Integer> task1 = () -> 10;
         Callable<Integer> task2 = () -> 20;
         Callable<Integer> task3 = () -> 30;
